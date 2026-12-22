@@ -40,6 +40,16 @@ Run the test suite:
 python manage.py test
 ```
 
+Create repeatable, clearly marked test data (amounts and package inventory are generated for development only):
+
+```powershell
+python manage.py seed_data
+python manage.py seed_data --users 20 --products 30 --orders 25 --discounts 6 --seed 42
+python manage.py seed_data --clear
+```
+
+The command defaults to 10 customers, 18 products (54 weight variants), 12 orders and 4 discount codes. Test customers use `+999...` phone numbers and `example.invalid` emails; their default password is `RiceDemo123!` and is stored using Django's password hasher. Change it with `--password`. Re-running the command replaces only records in its reserved seed namespace. `--clear` deletes only unreferenced seed records and preserves seed products/discounts still referenced by non-seed carts or orders. Do not use sample data or default passwords in production.
+
 ## Applications and data model
 
 - `accounts`: phone-number user model, registration, JWT login/refresh/blacklisting, profile, and password change.
